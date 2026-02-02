@@ -1,0 +1,144 @@
+{
+  "workflow": {
+    "name": "Promo Week Profitability Enforcement",
+    "description": "Intelligent profitability enforcement system that evaluates net margin for every order during promo weeks before release",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Dashboard Trigger",
+        "nodeCategory": "input",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "order_analysis_manager",
+        "type": "Agent",
+        "label": "Order Analysis Manager",
+        "nodeCategory": "agent",
+        "agent_id": "6981026332554bdca2ee23e8",
+        "position": { "x": 400, "y": 200 }
+      },
+      {
+        "id": "margin_simulation_agent",
+        "type": "Agent",
+        "label": "Margin Simulation Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6981020e32554bdca2ee23e2",
+        "position": { "x": 700, "y": 100 }
+      },
+      {
+        "id": "routing_optimization_agent",
+        "type": "Agent",
+        "label": "Routing Optimization Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6981022c32554bdca2ee23e3",
+        "position": { "x": 700, "y": 200 }
+      },
+      {
+        "id": "policy_compliance_agent",
+        "type": "Agent",
+        "label": "Policy Compliance Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6981024432554bdca2ee23e7",
+        "position": { "x": 700, "y": 300 }
+      },
+      {
+        "id": "erosion_input_node",
+        "type": "Input",
+        "label": "Analytics Screen Trigger",
+        "nodeCategory": "input",
+        "position": { "x": 100, "y": 500 }
+      },
+      {
+        "id": "erosion_detection_agent",
+        "type": "Agent",
+        "label": "Erosion Detection Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6981029e1232615655493944",
+        "position": { "x": 400, "y": 500 }
+      },
+      {
+        "id": "manager_output",
+        "type": "Output",
+        "label": "Analysis Results",
+        "nodeCategory": "end",
+        "position": { "x": 1000, "y": 200 }
+      },
+      {
+        "id": "erosion_output",
+        "type": "Output",
+        "label": "Erosion Analysis Report",
+        "nodeCategory": "end",
+        "position": { "x": 700, "y": 500 }
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "order_analysis_manager" },
+      { "source": "order_analysis_manager", "target": "margin_simulation_agent" },
+      { "source": "order_analysis_manager", "target": "routing_optimization_agent" },
+      { "source": "order_analysis_manager", "target": "policy_compliance_agent" },
+      { "source": "margin_simulation_agent", "target": "manager_output" },
+      { "source": "routing_optimization_agent", "target": "manager_output" },
+      { "source": "policy_compliance_agent", "target": "manager_output" },
+      { "source": "erosion_input_node", "target": "erosion_detection_agent" },
+      { "source": "erosion_detection_agent", "target": "erosion_output" }
+    ]
+  },
+  "agents": [
+    {
+      "name": "Margin Simulation Agent",
+      "agent_id": "6981020e32554bdca2ee23e2",
+      "type": "sub-agent",
+      "description": "Calculates expected cost-to-serve and net margin per execution option",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "name": "Routing Optimization Agent",
+      "agent_id": "6981022c32554bdca2ee23e3",
+      "type": "sub-agent",
+      "description": "Evaluates feasible execution options including default routing, consolidation groups, alternate modes/DCs",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "name": "Policy Compliance Agent",
+      "agent_id": "6981024432554bdca2ee23e7",
+      "type": "sub-agent",
+      "description": "Validates options against margin floors, service commitments, consolidation windows, and customer constraints",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "name": "Order Analysis Manager",
+      "agent_id": "6981026332554bdca2ee23e8",
+      "type": "manager",
+      "description": "Coordinates margin simulation, routing optimization, and policy compliance checks",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6981020e32554bdca2ee23e2",
+        "6981022c32554bdca2ee23e3",
+        "6981024432554bdca2ee23e7"
+      ]
+    },
+    {
+      "name": "Erosion Detection Agent",
+      "agent_id": "6981029e1232615655493944",
+      "type": "independent",
+      "description": "Analyzes historical data to detect systemic cost erosion patterns",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1
+    }
+  ]
+}

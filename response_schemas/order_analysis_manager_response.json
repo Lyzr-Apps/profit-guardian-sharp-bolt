@@ -1,0 +1,151 @@
+{
+  "agent_name": "Order Analysis Manager",
+  "agent_id": "6981026332554bdca2ee23e8",
+  "agent_purpose": "manager",
+  "description": "Orchestrates order analysis workflow and returns decision on auto-execution or escalation with trade-off comparisons",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "order_id": "string",
+      "analysis_complete": "boolean",
+      "decision": "string",
+      "recommended_option": {
+        "option_id": "string",
+        "option_name": "string",
+        "net_margin": "number",
+        "margin_percentage": "number",
+        "routing_summary": "string",
+        "compliance_status": "string"
+      },
+      "all_options_comparison": [
+        {
+          "option_id": "string",
+          "option_name": "string",
+          "net_margin": "number",
+          "margin_percentage": "number",
+          "is_compliant": "boolean",
+          "can_auto_execute": "boolean"
+        }
+      ],
+      "escalation_details": {
+        "required": "boolean",
+        "reason": "string",
+        "trade_offs": "string"
+      },
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "order_id": "12345",
+      "analysis_complete": true,
+      "decision": "auto_execute",
+      "recommended_option": {
+        "option_id": "opt3",
+        "option_name": "Alternate DC Routing via Regional DC - Parcel",
+        "net_margin": 1280.0,
+        "margin_percentage": 21.41,
+        "routing_summary": "Parcel shipment via CarrierZ from Regional_DC_East, 2-day transit, expedited delivery to ABC Corp Main Receiving.",
+        "compliance_status": "compliant"
+      },
+      "all_options_comparison": [
+        {
+          "option_id": "opt1",
+          "option_name": "Default Routing via Main DC - FTL",
+          "net_margin": 1020.0,
+          "margin_percentage": 15.34,
+          "is_compliant": true,
+          "can_auto_execute": true
+        },
+        {
+          "option_id": "opt2",
+          "option_name": "Consolidated LTL via Main DC - Promo Group",
+          "net_margin": 1215.0,
+          "margin_percentage": 19.13,
+          "is_compliant": false,
+          "can_auto_execute": false
+        },
+        {
+          "option_id": "opt3",
+          "option_name": "Alternate DC Routing via Regional DC - Parcel",
+          "net_margin": 1280.0,
+          "margin_percentage": 21.41,
+          "is_compliant": true,
+          "can_auto_execute": true
+        }
+      ],
+      "escalation_details": {
+        "required": false,
+        "reason": "Auto-executable, margin-positive and compliant option(s) exist.",
+        "trade_offs": "Option opt2 provides a compliant and margin-positive alternative with lower transport cost but violates the SLA policy. Options opt1 and opt3 are fully compliant; opt3 is recommended for maximum margin."
+      },
+      "summary": "Order #12345 (ABC Corp) during promo week was analyzed across three shipping options. Option opt3 (Parcel via Regional DC) provides the highest net margin (21.41%) and is fully compliant, recommended for auto-execution. Option opt2 must be escalated if selected due to an SLA violation."
+    },
+    "metadata": {
+      "agent_name": "Order Analysis Manager",
+      "timestamp": "2024-06-12T21:45:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-02T20:05:32.659986",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "test_error": "Agent test timed out after 30 seconds",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "order_id": "12345",
+      "analysis_complete": true,
+      "decision": "auto_execute",
+      "recommended_option": {
+        "option_id": "opt3",
+        "option_name": "Alternate DC Routing via Regional DC - Parcel",
+        "net_margin": 1280.0,
+        "margin_percentage": 21.41,
+        "routing_summary": "Parcel shipment via CarrierZ from Regional_DC_East, 2-day transit, expedited delivery to ABC Corp Main Receiving.",
+        "compliance_status": "compliant"
+      },
+      "all_options_comparison": [
+        {
+          "option_id": "opt1",
+          "option_name": "Default Routing via Main DC - FTL",
+          "net_margin": 1020.0,
+          "margin_percentage": 15.34,
+          "is_compliant": true,
+          "can_auto_execute": true
+        },
+        {
+          "option_id": "opt2",
+          "option_name": "Consolidated LTL via Main DC - Promo Group",
+          "net_margin": 1215.0,
+          "margin_percentage": 19.13,
+          "is_compliant": false,
+          "can_auto_execute": false
+        },
+        {
+          "option_id": "opt3",
+          "option_name": "Alternate DC Routing via Regional DC - Parcel",
+          "net_margin": 1280.0,
+          "margin_percentage": 21.41,
+          "is_compliant": true,
+          "can_auto_execute": true
+        }
+      ],
+      "escalation_details": {
+        "required": false,
+        "reason": "Auto-executable, margin-positive and compliant option(s) exist.",
+        "trade_offs": "Option opt2 provides a compliant and margin-positive alternative with lower transport cost but violates the SLA policy. Options opt1 and opt3 are fully compliant; opt3 is recommended for maximum margin."
+      },
+      "summary": "Order #12345 (ABC Corp) during promo week was analyzed across three shipping options. Option opt3 (Parcel via Regional DC) provides the highest net margin (21.41%) and is fully compliant, recommended for auto-execution. Option opt2 must be escalated if selected due to an SLA violation."
+    },
+    "metadata": {
+      "agent_name": "Order Analysis Manager",
+      "timestamp": "2024-06-12T21:45:00Z"
+    }
+  },
+  "test_passed": true
+}

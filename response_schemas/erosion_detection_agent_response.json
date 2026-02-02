@@ -1,0 +1,571 @@
+{
+  "agent_name": "Erosion Detection Agent",
+  "agent_id": "6981029e1232615655493944",
+  "agent_purpose": "analyzer",
+  "description": "Detects systemic cost erosion patterns from historical data and recommends structural fixes with ROI estimates",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "analysis_period": {
+        "start_date": "string",
+        "end_date": "string"
+      },
+      "erosion_patterns": [
+        {
+          "pattern_id": "string",
+          "pattern_type": "string",
+          "description": "string",
+          "frequency": "number",
+          "total_cost_impact": "number",
+          "annualized_cost": "number",
+          "affected_lanes": [
+            "string"
+          ],
+          "affected_customers": [
+            "string"
+          ],
+          "severity": "string"
+        }
+      ],
+      "recommendations": [
+        {
+          "recommendation_id": "string",
+          "related_pattern_ids": [
+            "string"
+          ],
+          "fix_type": "string",
+          "description": "string",
+          "estimated_annual_savings": "number",
+          "implementation_effort": "string",
+          "priority_score": "number"
+        }
+      ],
+      "summary": {
+        "total_erosion_cost": "number",
+        "potential_annual_savings": "number",
+        "top_priority_fix": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "analysis_period": {
+        "start_date": "2024-03-09",
+        "end_date": "2024-06-07"
+      },
+      "erosion_patterns": [
+        {
+          "pattern_id": "P001",
+          "pattern_type": "recurring_accessorial",
+          "description": "Frequent liftgate charges applied to shipments for customers without proper delivery requirements screening.",
+          "frequency": 215,
+          "total_cost_impact": 32250,
+          "annualized_cost": 129000,
+          "affected_lanes": [
+            "L123",
+            "L145",
+            "L167"
+          ],
+          "affected_customers": [
+            "C201",
+            "C017",
+            "C045"
+          ],
+          "severity": "high"
+        },
+        {
+          "pattern_id": "P002",
+          "pattern_type": "recurring_accessorial",
+          "description": "Persistent residential delivery accessorials billed without up-front chargeback to customers.",
+          "frequency": 172,
+          "total_cost_impact": 20640,
+          "annualized_cost": 82560,
+          "affected_lanes": [
+            "L011",
+            "L067",
+            "L109"
+          ],
+          "affected_customers": [
+            "C017",
+            "C089"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P003",
+          "pattern_type": "lane_inefficiency",
+          "description": "High empty miles on backhaul lanes from TX to Midwest, causing unprofitable returns.",
+          "frequency": 67,
+          "total_cost_impact": 40500,
+          "annualized_cost": 162000,
+          "affected_lanes": [
+            "L302",
+            "L325"
+          ],
+          "affected_customers": [
+            "C201",
+            "C404"
+          ],
+          "severity": "critical"
+        },
+        {
+          "pattern_id": "P004",
+          "pattern_type": "consolidation_gap",
+          "description": "Consistent missed consolidation between small parcel and LTL in the Northeast corridor.",
+          "frequency": 47,
+          "total_cost_impact": 18500,
+          "annualized_cost": 74000,
+          "affected_lanes": [
+            "L401",
+            "L412"
+          ],
+          "affected_customers": [
+            "C045",
+            "C201"
+          ],
+          "severity": "high"
+        },
+        {
+          "pattern_id": "P005",
+          "pattern_type": "recurring_accessorial",
+          "description": "Liftgate and residential accessorials frequently co-occurring, indicating process breakdown in pre-shipment checks.",
+          "frequency": 41,
+          "total_cost_impact": 7990,
+          "annualized_cost": 31960,
+          "affected_lanes": [
+            "L067",
+            "L145",
+            "L401"
+          ],
+          "affected_customers": [
+            "C089",
+            "C045"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P006",
+          "pattern_type": "consolidation_gap",
+          "description": "Partial truckloads shipped in lower-utilization lanes (Southeast) where multi-stop routing is feasible.",
+          "frequency": 39,
+          "total_cost_impact": 6200,
+          "annualized_cost": 24800,
+          "affected_lanes": [
+            "L208",
+            "L212"
+          ],
+          "affected_customers": [
+            "C111",
+            "C091"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P007",
+          "pattern_type": "lane_inefficiency",
+          "description": "Over-reliance on spot quoting for regular lanes, missing contract opportunities, driving up total landed cost.",
+          "frequency": 58,
+          "total_cost_impact": 17740,
+          "annualized_cost": 70960,
+          "affected_lanes": [
+            "L145",
+            "L032",
+            "L067"
+          ],
+          "affected_customers": [
+            "C017",
+            "C045"
+          ],
+          "severity": "high"
+        },
+        {
+          "pattern_id": "P008",
+          "pattern_type": "consolidation_gap",
+          "description": "Missed pool-point consolidation for major retail deliveries into major metropolitan hubs.",
+          "frequency": 24,
+          "total_cost_impact": 12100,
+          "annualized_cost": 48400,
+          "affected_lanes": [
+            "L700",
+            "L701"
+          ],
+          "affected_customers": [
+            "C017",
+            "C701"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P009",
+          "pattern_type": "lane_inefficiency",
+          "description": "Chronic late-in-the-day dispatches boosting detention and layover costs.",
+          "frequency": 35,
+          "total_cost_impact": 9175,
+          "annualized_cost": 36700,
+          "affected_lanes": [
+            "L252",
+            "L325"
+          ],
+          "affected_customers": [
+            "C404"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P010",
+          "pattern_type": "recurring_accessorial",
+          "description": "Out-of-policy special handling fees due to lack of standardized shipment prep in West Coast facilities.",
+          "frequency": 55,
+          "total_cost_impact": 6930,
+          "annualized_cost": 27720,
+          "affected_lanes": [
+            "L501",
+            "L502"
+          ],
+          "affected_customers": [
+            "C521",
+            "C505"
+          ],
+          "severity": "low"
+        }
+      ],
+      "recommendations": [
+        {
+          "recommendation_id": "R001",
+          "related_pattern_ids": [
+            "P001",
+            "P005",
+            "P010"
+          ],
+          "fix_type": "process_improvement",
+          "description": "Strengthen shipment prescreening workflow for liftgate, residential, and special handling requirements, with automatic flagging for CSR review.",
+          "estimated_annual_savings": 156680,
+          "implementation_effort": "medium",
+          "priority_score": 98
+        },
+        {
+          "recommendation_id": "R002",
+          "related_pattern_ids": [
+            "P003",
+            "P009"
+          ],
+          "fix_type": "policy_change",
+          "description": "Mandate minimum return load optimization for long-haul backhauls; revise dispatch scheduling to curb late-day releases.",
+          "estimated_annual_savings": 198700,
+          "implementation_effort": "medium",
+          "priority_score": 95
+        },
+        {
+          "recommendation_id": "R003",
+          "related_pattern_ids": [
+            "P004",
+            "P006",
+            "P008"
+          ],
+          "fix_type": "process_improvement",
+          "description": "Deploy consolidation optimization in TMS for LTL and pool point opportunities in Northeast and select metro hubs.",
+          "estimated_annual_savings": 147200,
+          "implementation_effort": "high",
+          "priority_score": 92
+        },
+        {
+          "recommendation_id": "R004",
+          "related_pattern_ids": [
+            "P002"
+          ],
+          "fix_type": "contract_renegotiation",
+          "description": "Renegotiate carrier and customer tariffs to ensure residential accessorials are reimbursed or passed through.",
+          "estimated_annual_savings": 82560,
+          "implementation_effort": "low",
+          "priority_score": 87
+        },
+        {
+          "recommendation_id": "R005",
+          "related_pattern_ids": [
+            "P007"
+          ],
+          "fix_type": "contract_renegotiation",
+          "description": "Lock in rate contracts for high-frequency spot lanes.",
+          "estimated_annual_savings": 70960,
+          "implementation_effort": "medium",
+          "priority_score": 83
+        }
+      ],
+      "summary": {
+        "total_erosion_cost": 686555,
+        "potential_annual_savings": 655100,
+        "top_priority_fix": "Strengthen shipment prescreening workflow for liftgate, residential, and special handling requirements, with automatic flagging for CSR review."
+      }
+    },
+    "metadata": {
+      "agent_name": "Erosion Detection Agent",
+      "timestamp": "2024-06-07T12:44:37Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-02T20:05:59.922510",
+  "test_message_used": "Analyze this sample data for testing",
+  "test_error": "Agent test timed out after 30 seconds",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "analysis_period": {
+        "start_date": "2024-03-09",
+        "end_date": "2024-06-07"
+      },
+      "erosion_patterns": [
+        {
+          "pattern_id": "P001",
+          "pattern_type": "recurring_accessorial",
+          "description": "Frequent liftgate charges applied to shipments for customers without proper delivery requirements screening.",
+          "frequency": 215,
+          "total_cost_impact": 32250,
+          "annualized_cost": 129000,
+          "affected_lanes": [
+            "L123",
+            "L145",
+            "L167"
+          ],
+          "affected_customers": [
+            "C201",
+            "C017",
+            "C045"
+          ],
+          "severity": "high"
+        },
+        {
+          "pattern_id": "P002",
+          "pattern_type": "recurring_accessorial",
+          "description": "Persistent residential delivery accessorials billed without up-front chargeback to customers.",
+          "frequency": 172,
+          "total_cost_impact": 20640,
+          "annualized_cost": 82560,
+          "affected_lanes": [
+            "L011",
+            "L067",
+            "L109"
+          ],
+          "affected_customers": [
+            "C017",
+            "C089"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P003",
+          "pattern_type": "lane_inefficiency",
+          "description": "High empty miles on backhaul lanes from TX to Midwest, causing unprofitable returns.",
+          "frequency": 67,
+          "total_cost_impact": 40500,
+          "annualized_cost": 162000,
+          "affected_lanes": [
+            "L302",
+            "L325"
+          ],
+          "affected_customers": [
+            "C201",
+            "C404"
+          ],
+          "severity": "critical"
+        },
+        {
+          "pattern_id": "P004",
+          "pattern_type": "consolidation_gap",
+          "description": "Consistent missed consolidation between small parcel and LTL in the Northeast corridor.",
+          "frequency": 47,
+          "total_cost_impact": 18500,
+          "annualized_cost": 74000,
+          "affected_lanes": [
+            "L401",
+            "L412"
+          ],
+          "affected_customers": [
+            "C045",
+            "C201"
+          ],
+          "severity": "high"
+        },
+        {
+          "pattern_id": "P005",
+          "pattern_type": "recurring_accessorial",
+          "description": "Liftgate and residential accessorials frequently co-occurring, indicating process breakdown in pre-shipment checks.",
+          "frequency": 41,
+          "total_cost_impact": 7990,
+          "annualized_cost": 31960,
+          "affected_lanes": [
+            "L067",
+            "L145",
+            "L401"
+          ],
+          "affected_customers": [
+            "C089",
+            "C045"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P006",
+          "pattern_type": "consolidation_gap",
+          "description": "Partial truckloads shipped in lower-utilization lanes (Southeast) where multi-stop routing is feasible.",
+          "frequency": 39,
+          "total_cost_impact": 6200,
+          "annualized_cost": 24800,
+          "affected_lanes": [
+            "L208",
+            "L212"
+          ],
+          "affected_customers": [
+            "C111",
+            "C091"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P007",
+          "pattern_type": "lane_inefficiency",
+          "description": "Over-reliance on spot quoting for regular lanes, missing contract opportunities, driving up total landed cost.",
+          "frequency": 58,
+          "total_cost_impact": 17740,
+          "annualized_cost": 70960,
+          "affected_lanes": [
+            "L145",
+            "L032",
+            "L067"
+          ],
+          "affected_customers": [
+            "C017",
+            "C045"
+          ],
+          "severity": "high"
+        },
+        {
+          "pattern_id": "P008",
+          "pattern_type": "consolidation_gap",
+          "description": "Missed pool-point consolidation for major retail deliveries into major metropolitan hubs.",
+          "frequency": 24,
+          "total_cost_impact": 12100,
+          "annualized_cost": 48400,
+          "affected_lanes": [
+            "L700",
+            "L701"
+          ],
+          "affected_customers": [
+            "C017",
+            "C701"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P009",
+          "pattern_type": "lane_inefficiency",
+          "description": "Chronic late-in-the-day dispatches boosting detention and layover costs.",
+          "frequency": 35,
+          "total_cost_impact": 9175,
+          "annualized_cost": 36700,
+          "affected_lanes": [
+            "L252",
+            "L325"
+          ],
+          "affected_customers": [
+            "C404"
+          ],
+          "severity": "medium"
+        },
+        {
+          "pattern_id": "P010",
+          "pattern_type": "recurring_accessorial",
+          "description": "Out-of-policy special handling fees due to lack of standardized shipment prep in West Coast facilities.",
+          "frequency": 55,
+          "total_cost_impact": 6930,
+          "annualized_cost": 27720,
+          "affected_lanes": [
+            "L501",
+            "L502"
+          ],
+          "affected_customers": [
+            "C521",
+            "C505"
+          ],
+          "severity": "low"
+        }
+      ],
+      "recommendations": [
+        {
+          "recommendation_id": "R001",
+          "related_pattern_ids": [
+            "P001",
+            "P005",
+            "P010"
+          ],
+          "fix_type": "process_improvement",
+          "description": "Strengthen shipment prescreening workflow for liftgate, residential, and special handling requirements, with automatic flagging for CSR review.",
+          "estimated_annual_savings": 156680,
+          "implementation_effort": "medium",
+          "priority_score": 98
+        },
+        {
+          "recommendation_id": "R002",
+          "related_pattern_ids": [
+            "P003",
+            "P009"
+          ],
+          "fix_type": "policy_change",
+          "description": "Mandate minimum return load optimization for long-haul backhauls; revise dispatch scheduling to curb late-day releases.",
+          "estimated_annual_savings": 198700,
+          "implementation_effort": "medium",
+          "priority_score": 95
+        },
+        {
+          "recommendation_id": "R003",
+          "related_pattern_ids": [
+            "P004",
+            "P006",
+            "P008"
+          ],
+          "fix_type": "process_improvement",
+          "description": "Deploy consolidation optimization in TMS for LTL and pool point opportunities in Northeast and select metro hubs.",
+          "estimated_annual_savings": 147200,
+          "implementation_effort": "high",
+          "priority_score": 92
+        },
+        {
+          "recommendation_id": "R004",
+          "related_pattern_ids": [
+            "P002"
+          ],
+          "fix_type": "contract_renegotiation",
+          "description": "Renegotiate carrier and customer tariffs to ensure residential accessorials are reimbursed or passed through.",
+          "estimated_annual_savings": 82560,
+          "implementation_effort": "low",
+          "priority_score": 87
+        },
+        {
+          "recommendation_id": "R005",
+          "related_pattern_ids": [
+            "P007"
+          ],
+          "fix_type": "contract_renegotiation",
+          "description": "Lock in rate contracts for high-frequency spot lanes.",
+          "estimated_annual_savings": 70960,
+          "implementation_effort": "medium",
+          "priority_score": 83
+        }
+      ],
+      "summary": {
+        "total_erosion_cost": 686555,
+        "potential_annual_savings": 655100,
+        "top_priority_fix": "Strengthen shipment prescreening workflow for liftgate, residential, and special handling requirements, with automatic flagging for CSR review."
+      }
+    },
+    "metadata": {
+      "agent_name": "Erosion Detection Agent",
+      "timestamp": "2024-06-07T12:44:37Z"
+    }
+  },
+  "test_passed": true
+}

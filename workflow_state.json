@@ -1,0 +1,49 @@
+{
+  "workflow_created": true,
+  "agents_created": 5,
+  "agents": [
+    {
+      "name": "Margin Simulation Agent",
+      "agent_id": "6981020e32554bdca2ee23e2",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/margin_simulation_agent_response.json"
+    },
+    {
+      "name": "Routing Optimization Agent",
+      "agent_id": "6981022c32554bdca2ee23e3",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/routing_optimization_agent_response.json"
+    },
+    {
+      "name": "Policy Compliance Agent",
+      "agent_id": "6981024432554bdca2ee23e7",
+      "type": "sub-agent",
+      "status": "created",
+      "response_schema": "response_schemas/policy_compliance_agent_response.json"
+    },
+    {
+      "name": "Order Analysis Manager",
+      "agent_id": "6981026332554bdca2ee23e8",
+      "type": "manager",
+      "manages": [
+        "6981020e32554bdca2ee23e2",
+        "6981022c32554bdca2ee23e3",
+        "6981024432554bdca2ee23e7"
+      ],
+      "status": "created",
+      "response_schema": "response_schemas/order_analysis_manager_response.json"
+    },
+    {
+      "name": "Erosion Detection Agent",
+      "agent_id": "6981029e1232615655493944",
+      "type": "independent",
+      "status": "created",
+      "response_schema": "response_schemas/erosion_detection_agent_response.json"
+    }
+  ],
+  "workflow_file": "workflow.json",
+  "created_at": "2026-02-02T00:00:00Z",
+  "system": "Promo Week Profitability Enforcement"
+}

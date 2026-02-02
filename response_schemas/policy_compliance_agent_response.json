@@ -1,0 +1,147 @@
+{
+  "agent_name": "Policy Compliance Agent",
+  "agent_id": "6981024432554bdca2ee23e7",
+  "agent_purpose": "analyzer",
+  "description": "Validates execution options against business policies and flags violations requiring approval",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "order_id": "string",
+      "validation_results": [
+        {
+          "option_id": "string",
+          "option_name": "string",
+          "is_compliant": "boolean",
+          "violations": [
+            "any"
+          ],
+          "compliance_score": "number"
+        }
+      ],
+      "auto_executable_options": [
+        "string"
+      ],
+      "escalation_required": "boolean",
+      "escalation_reason": "string",
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "order_id": "ABC-Corp-Validation-2024-06-27",
+      "validation_results": [
+        {
+          "option_id": "A",
+          "option_name": "Option A",
+          "is_compliant": true,
+          "violations": [],
+          "compliance_score": 1.0
+        },
+        {
+          "option_id": "B",
+          "option_name": "Option B",
+          "is_compliant": false,
+          "violations": [
+            {
+              "policy_type": "Margin Floor",
+              "policy_name": "Minimum Margin % (18%)",
+              "severity": "critical",
+              "details": "Proposed margin of 16% falls below the contractually required 18% margin floor.",
+              "requires_approval": true
+            },
+            {
+              "policy_type": "Service Commitment",
+              "policy_name": "5-Day Delivery Commitment",
+              "severity": "critical",
+              "details": "Proposed delivery SLA is 7 days, which exceeds the contracted 5-day delivery commitment.",
+              "requires_approval": true
+            }
+          ],
+          "compliance_score": 0
+        },
+        {
+          "option_id": "C",
+          "option_name": "Option C",
+          "is_compliant": true,
+          "violations": [],
+          "compliance_score": 1.0
+        }
+      ],
+      "auto_executable_options": [
+        "A",
+        "C"
+      ],
+      "escalation_required": true,
+      "escalation_reason": "Option B violates both the margin floor and the service commitment, requiring explicit approval.",
+      "summary": "Options A and C are fully compliant with ABC Corp's margin floor and 5-day service commitment and can proceed without further approval. Option B violates both critical policies and must be escalated for review."
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-27T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-02T20:04:38.118082",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "order_id": "ABC-Corp-Validation-2024-06-27",
+      "validation_results": [
+        {
+          "option_id": "A",
+          "option_name": "Option A",
+          "is_compliant": true,
+          "violations": [],
+          "compliance_score": 1.0
+        },
+        {
+          "option_id": "B",
+          "option_name": "Option B",
+          "is_compliant": false,
+          "violations": [
+            {
+              "policy_type": "Margin Floor",
+              "policy_name": "Minimum Margin % (18%)",
+              "severity": "critical",
+              "details": "Proposed margin of 16% falls below the contractually required 18% margin floor.",
+              "requires_approval": true
+            },
+            {
+              "policy_type": "Service Commitment",
+              "policy_name": "5-Day Delivery Commitment",
+              "severity": "critical",
+              "details": "Proposed delivery SLA is 7 days, which exceeds the contracted 5-day delivery commitment.",
+              "requires_approval": true
+            }
+          ],
+          "compliance_score": 0
+        },
+        {
+          "option_id": "C",
+          "option_name": "Option C",
+          "is_compliant": true,
+          "violations": [],
+          "compliance_score": 1.0
+        }
+      ],
+      "auto_executable_options": [
+        "A",
+        "C"
+      ],
+      "escalation_required": true,
+      "escalation_reason": "Option B violates both the margin floor and the service commitment, requiring explicit approval.",
+      "summary": "Options A and C are fully compliant with ABC Corp's margin floor and 5-day service commitment and can proceed without further approval. Option B violates both critical policies and must be escalated for review."
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-27T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

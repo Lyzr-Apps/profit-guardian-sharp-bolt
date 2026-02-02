@@ -1,0 +1,72 @@
+{
+  "agent_name": "Routing Optimization Agent",
+  "agent_id": "6981022c32554bdca2ee23e3",
+  "test_message": "Generate routing options for Order #12345 shipping from DC-Chicago to Customer in Dallas, TX. Ship window: 5 days, Volume: 8 pallets, Weight: 4,200 lbs. Consider standard LTL, consolidation opportunities, and alternate modes.",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-02-02T20:04:31.238791",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "order_id": "12345",
+      "execution_options": [
+        {
+          "option_id": "12345-1",
+          "option_name": "Standard LTL - Default Routing",
+          "routing_details": {
+            "mode": "LTL",
+            "carrier": "CarrierX Freight",
+            "origin_dc": "DC-Chicago",
+            "destination": "Dallas, TX",
+            "transit_days": 3,
+            "is_consolidated": false,
+            "consolidation_group_id": ""
+          },
+          "service_level": "Standard LTL",
+          "estimated_delivery": "2024-06-30",
+          "feasibility_score": 0.95
+        },
+        {
+          "option_id": "12345-2",
+          "option_name": "Consolidated LTL Shipment",
+          "routing_details": {
+            "mode": "LTL",
+            "carrier": "CarrierY Consolidated",
+            "origin_dc": "DC-Chicago",
+            "destination": "Dallas, TX",
+            "transit_days": 4,
+            "is_consolidated": true,
+            "consolidation_group_id": "CONSOL-GRP-7788"
+          },
+          "service_level": "Consolidated LTL",
+          "estimated_delivery": "2024-07-01",
+          "feasibility_score": 0.98
+        },
+        {
+          "option_id": "12345-3",
+          "option_name": "FTL with Alternate DC (Memphis)",
+          "routing_details": {
+            "mode": "FTL",
+            "carrier": "CarrierZ Express",
+            "origin_dc": "DC-Memphis",
+            "destination": "Dallas, TX",
+            "transit_days": 2,
+            "is_consolidated": false,
+            "consolidation_group_id": ""
+          },
+          "service_level": "FTL Expedited",
+          "estimated_delivery": "2024-06-29",
+          "feasibility_score": 0.88
+        }
+      ],
+      "recommended_option_id": "12345-2",
+      "summary": "Three feasible routing options are identified: Standard LTL from DC-Chicago for direct shipment; LTL with consolidation from DC-Chicago for higher efficiency and utilization; and an FTL expedited shipment from an alternate DC (Memphis) that enables a faster delivery. The consolidated LTL option is recommended for optimal balance of delivery window, cost, and operational efficiency."
+    },
+    "metadata": {
+      "agent_name": "Routing Optimization Agent",
+      "timestamp": "2024-06-25T09:34:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"order_id\": \"12345\",\n    \"execution_options\": [\n      {\n        \"option_id\": \"12345-1\",\n        \"option_name\": \"Standard LTL - Default Routing\",\n        \"routing_details\": {\n          \"mode\": \"LTL\",\n          \"carrier\": \"CarrierX Freight\",\n          \"origin_dc\": \"DC-Chicago\",\n          \"destination\": \"Dallas, TX\",\n          \"transit_days\": 3,\n          \"is_consolidated\": false,\n          \"consolidation_group_id\": \"\"\n        },\n        \"service_level\": \"Standard LTL\",\n        \"estimated_delivery\": \"2024-06-30\",\n        \"feasibility_score\": 0.95\n      },\n      {\n        \"option_id\": \"12345-2\",\n        \"option_name\": \"Consolidated LTL Shipment\",\n        \"routing_details\": {\n          \"mode\": \"LTL\",\n          \"carrier\": \"CarrierY Consolidated\",\n          \"origin_dc\": \"DC-Chicago\",\n          \"destination\": \"Dallas, TX\",\n          \"transit_days\": 4,\n          \"is_consolidated\": true,\n          \"consolidation_group_id\": \"CONSOL-GRP-7788\"\n        },\n        \"service_level\": \"Consolidated LTL\",\n        \"estimated_delivery\": \"2024-07-01\",\n        \"feasibility_score\": 0.98\n      },\n      {\n        \"option_id\": \"12345-3\",\n        \"option_name\": \"FTL with Alternate DC (Memphis)\",\n        \"routing_details\": {\n          \"mode\": \"FTL\",\n          \"carrier\": \"CarrierZ Express\",\n          \"origin_dc\": \"DC-Memphis\",\n          \"destination\": \"Dallas, TX\",\n          \"transit_days\": 2,\n          \"is_consolidated\": false,\n          \"consolidation_group_id\": \"\"\n        },\n        \"service_level\": \"FTL Expedited\",\n        \"estimated_delivery\": \"2024-06-29\",\n        \"feasibility_score\": 0.88\n      }\n    ],\n    \"recommended_option_id\": \"12345-2\",\n    \"summary\": \"Three feasible routing options are identified: Standard LTL from DC-Chicago for direct shipment; LTL with consolidation from DC-Chicago for higher efficiency and utilization; and an FTL expedited shipment from an alternate DC (Memphis) that enables a faster delivery. The consolidated LTL option is recommended for optimal balance of delivery window, cost, and operational efficiency.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Routing Optimization Agent\",\n    \"timestamp\": \"2024-06-25T09:34:00Z\"\n  }\n}"
+}

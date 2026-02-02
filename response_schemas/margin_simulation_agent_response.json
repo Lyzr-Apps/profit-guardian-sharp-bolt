@@ -1,0 +1,246 @@
+{
+  "agent_name": "Margin Simulation Agent",
+  "agent_id": "6981020e32554bdca2ee23e2",
+  "agent_purpose": "calculator",
+  "description": "Calculates cost-to-serve and net margin for order execution options with detailed breakdown",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "execution_options": [
+        {
+          "option_id": "string",
+          "option_name": "string",
+          "cost_breakdown": {
+            "base_transportation": "number",
+            "accessorials": "number",
+            "accessorial_details": [
+              {
+                "type": "string",
+                "cost": "number",
+                "probability": "number"
+              }
+            ],
+            "promo_handling": "number",
+            "product_cost": "number",
+            "total_cost": "number"
+          },
+          "revenue": "number",
+          "net_margin": "number",
+          "margin_percentage": "number"
+        }
+      ],
+      "best_option_id": "string",
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "execution_options": [
+        {
+          "option_id": "A",
+          "option_name": "Standard LTL (5-day transit)",
+          "cost_breakdown": {
+            "base_transportation": 450,
+            "accessorials": 68,
+            "accessorial_details": [
+              {
+                "type": "fuel surcharge",
+                "cost": 35,
+                "probability": 0.8
+              },
+              {
+                "type": "detention",
+                "cost": 22,
+                "probability": 0.3
+              },
+              {
+                "type": "lift gate",
+                "cost": 14,
+                "probability": 0.2
+              }
+            ],
+            "promo_handling": 85,
+            "product_cost": 2400,
+            "total_cost": 3003
+          },
+          "revenue": 2760,
+          "net_margin": -243,
+          "margin_percentage": -8.8
+        },
+        {
+          "option_id": "B",
+          "option_name": "Consolidated LTL (7-day transit)",
+          "cost_breakdown": {
+            "base_transportation": 320,
+            "accessorials": 56,
+            "accessorial_details": [
+              {
+                "type": "fuel surcharge",
+                "cost": 27,
+                "probability": 0.8
+              },
+              {
+                "type": "detention",
+                "cost": 18,
+                "probability": 0.3
+              },
+              {
+                "type": "lift gate",
+                "cost": 10,
+                "probability": 0.2
+              }
+            ],
+            "promo_handling": 85,
+            "product_cost": 2400,
+            "total_cost": 2861
+          },
+          "revenue": 2760,
+          "net_margin": -101,
+          "margin_percentage": -3.7
+        },
+        {
+          "option_id": "C",
+          "option_name": "Parcel (3-day transit)",
+          "cost_breakdown": {
+            "base_transportation": 580,
+            "accessorials": 25,
+            "accessorial_details": [
+              {
+                "type": "fuel surcharge",
+                "cost": 20,
+                "probability": 0.7
+              },
+              {
+                "type": "oversize",
+                "cost": 10,
+                "probability": 0.1
+              }
+            ],
+            "promo_handling": 85,
+            "product_cost": 2400,
+            "total_cost": 3090
+          },
+          "revenue": 2760,
+          "net_margin": -330,
+          "margin_percentage": -12.0
+        }
+      ],
+      "best_option_id": "B",
+      "summary": "Among the three options for Order #12345, Consolidated LTL (Option B) yields the smallest negative margin at -$101 (-3.7%), making it the best option based on lowest expected loss. All options result in a negative net margin mainly due to high product cost and limited promo uplift."
+    },
+    "metadata": {
+      "agent_name": "Margin Simulation Agent",
+      "timestamp": "2024-06-14T23:03:34Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-02T20:04:12.352672",
+  "test_message_used": "Calculate a sample value for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "execution_options": [
+        {
+          "option_id": "A",
+          "option_name": "Standard LTL (5-day transit)",
+          "cost_breakdown": {
+            "base_transportation": 450,
+            "accessorials": 68,
+            "accessorial_details": [
+              {
+                "type": "fuel surcharge",
+                "cost": 35,
+                "probability": 0.8
+              },
+              {
+                "type": "detention",
+                "cost": 22,
+                "probability": 0.3
+              },
+              {
+                "type": "lift gate",
+                "cost": 14,
+                "probability": 0.2
+              }
+            ],
+            "promo_handling": 85,
+            "product_cost": 2400,
+            "total_cost": 3003
+          },
+          "revenue": 2760,
+          "net_margin": -243,
+          "margin_percentage": -8.8
+        },
+        {
+          "option_id": "B",
+          "option_name": "Consolidated LTL (7-day transit)",
+          "cost_breakdown": {
+            "base_transportation": 320,
+            "accessorials": 56,
+            "accessorial_details": [
+              {
+                "type": "fuel surcharge",
+                "cost": 27,
+                "probability": 0.8
+              },
+              {
+                "type": "detention",
+                "cost": 18,
+                "probability": 0.3
+              },
+              {
+                "type": "lift gate",
+                "cost": 10,
+                "probability": 0.2
+              }
+            ],
+            "promo_handling": 85,
+            "product_cost": 2400,
+            "total_cost": 2861
+          },
+          "revenue": 2760,
+          "net_margin": -101,
+          "margin_percentage": -3.7
+        },
+        {
+          "option_id": "C",
+          "option_name": "Parcel (3-day transit)",
+          "cost_breakdown": {
+            "base_transportation": 580,
+            "accessorials": 25,
+            "accessorial_details": [
+              {
+                "type": "fuel surcharge",
+                "cost": 20,
+                "probability": 0.7
+              },
+              {
+                "type": "oversize",
+                "cost": 10,
+                "probability": 0.1
+              }
+            ],
+            "promo_handling": 85,
+            "product_cost": 2400,
+            "total_cost": 3090
+          },
+          "revenue": 2760,
+          "net_margin": -330,
+          "margin_percentage": -12.0
+        }
+      ],
+      "best_option_id": "B",
+      "summary": "Among the three options for Order #12345, Consolidated LTL (Option B) yields the smallest negative margin at -$101 (-3.7%), making it the best option based on lowest expected loss. All options result in a negative net margin mainly due to high product cost and limited promo uplift."
+    },
+    "metadata": {
+      "agent_name": "Margin Simulation Agent",
+      "timestamp": "2024-06-14T23:03:34Z"
+    }
+  },
+  "test_passed": true
+}
